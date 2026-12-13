@@ -1,0 +1,43 @@
+# CHIVE — chiseled image (hardened)
+#
+# Distroless-style Ubuntu 24.04: no shell, no package manager — the smallest attack surface. All features, including
+# WinRM (Windows hosts, default applications, Windows inventory). Runs as user healthcheck, UID 1000.
+# Without a shell `docker exec` cannot be used: troubleshoot through the web interface (Logs, Diagnostics), the files
+# in ./logs, or `docker cp`.
+#
+# Usage: copy this file to an empty folder as docker-compose.yml, then `docker compose up -d` and open
+# http://<host>:5000 — the setup page creates the first administrator.
+# Update: `docker compose pull && docker compose up -d` (the in-app updater does not apply updates in a container).
+#
+# Tags: stable-chiseled (newest stable release), latest-chiseled (newest build, also pre-releases), vX.Y.Z-chiseled
+# (a fixed version). The standard image (compose.default.yml) uses the same data folder: you can switch without changes.
+# A data folder used by an older chiseled image is owned by UID 1654: run `chown -R 1000:1000 data logs` once.
+
+services:
+  chive:
+    image: ghcr.io/ghostitsolutions/chive:stable-chiseled
+    container_name: chive
+    restart: unless-stopped
+    ports:
+      - "5000:8080"
+    volumes:
+      # Configuration, database, state, keys and the license binding. Must be writable and kept across recreates:
+      # without it every recreate is a new installation. Create it owned by UID 1000: mkdir data logs && chown 1000:1000 data logs
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - TZ=Europe/Amsterdam
+      # Optional: name shown for this installation on the license server (else the Base URL's host is used; the
+      # container id changes on every recreate). Alternatively set `hostname:` on the service.
+      # - HC_HOST_NAME=chive-acme
+      # Optional, recommended: encrypt the key ring in data/keys with a key kept outside the data folder (see DOCKER.md).
+      # Back the key up separately: without it every stored password is lost. Also uncomment `secrets:` below.
+      # - Authentication__KeyRingProtection=KeyFile
+      # - HC_KEYRING_KEY_FILE=/run/secrets/healthcheck_keyring_key
+    # secrets: [healthcheck_keyring_key]
+    # The image's HEALTHCHECK (`healthcheckSvc --healthcheck`) applies; it needs no shell.
+
+# Key-ring key — create once with: mkdir secrets && openssl rand -base64 32 > secrets/keyring_key
+# secrets:
+#   healthcheck_keyring_key:
+#     file: ./secrets/keyring_key
