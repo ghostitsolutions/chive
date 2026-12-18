@@ -1,6 +1,6 @@
 # CHIVE — chiseled image (hardened)
 #
-# Distroless-style Ubuntu 24.04: no shell, no package manager — the smallest attack surface. All features, including
+# Distroless-style Ubuntu 26.04: no shell, no package manager — the smallest attack surface. All features, including
 # WinRM (Windows hosts, default applications, Windows inventory). Runs as user healthcheck, UID 1000.
 # Without a shell `docker exec` cannot be used: troubleshoot through the web interface (Logs, Diagnostics), the files
 # in ./logs, or `docker cp`.

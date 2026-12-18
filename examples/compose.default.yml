@@ -1,6 +1,6 @@
 # CHIVE — standard image (recommended)
 #
-# Ubuntu 24.04 base with a shell (`docker exec -it chive sh`) for troubleshooting. All features, including WinRM
+# Ubuntu 26.04 base with a shell (`docker exec -it chive sh`) for troubleshooting. All features, including WinRM
 # (Windows hosts, default applications, Windows inventory). Runs as user healthcheck, UID 1000.
 #
 # Usage: copy this file to an empty folder as docker-compose.yml, then `docker compose up -d` and open

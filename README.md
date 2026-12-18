@@ -19,7 +19,7 @@ first 24 hours — see https://chive.cc.
 
 | Tag | Image |
 |---|---|
-| `stable`, `vX.Y.Z` | **Standard** (recommended) — Ubuntu 24.04 base with a shell for troubleshooting (`docker exec -it chive sh`) |
+| `stable`, `vX.Y.Z` | **Standard** (recommended) — Ubuntu 26.04 base with a shell for troubleshooting (`docker exec -it chive sh`) |
 | `stable-chiseled`, `vX.Y.Z-chiseled` | **Chiseled** — no shell, no package manager: the smallest attack surface |
 | `latest`, `latest-chiseled` | The newest build, including pre-releases — for testing, not for production |
 
