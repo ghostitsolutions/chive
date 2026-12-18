@@ -21,7 +21,7 @@ first 24 hours — see https://chive.cc.
 |---|---|
 | `stable`, `vX.Y.Z` | **Standard** (recommended) — Ubuntu 26.04 base with a shell for troubleshooting (`docker exec -it chive sh`) |
 | `stable-chiseled`, `vX.Y.Z-chiseled` | **Chiseled** — no shell, no package manager: the smallest attack surface |
-| `latest`, `latest-chiseled` | The newest build, including pre-releases — for testing, not for production |
+| `latest`, `latest-chiseled` | The same as `stable` — only stable releases are published here |
 
 Both run as user `healthcheck` (UID 1000) and use the same data folder, so you can switch between them without changes.
 
